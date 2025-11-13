@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Login</title>
+  <style>
+    /* Same styles as signup.html */
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #81ecec, #00cec9);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+      text-align: center;
+      width: 300px;
+      animation: fadeIn 0.5s ease-in;
+    }
+    
+    button { background-color: #00cec9; }
+    button:hover { background-color: #81ecec; transform: scale(1.05); }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>🔐 Login</h2>
+    <form method="POST">
+      <input type="text" name="username" placeholder="Enter username" required><br>
+      <input type="password" name="password" placeholder="Enter password" required><br>
+      <button type="submit">Login</button>
+    </form>
+    <a href="/signup">Don't have an account? Sign Up</a>
+  </div>
+</body>
+</html>

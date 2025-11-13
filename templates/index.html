@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>File Encryptor</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #55efc4, #00b894);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+      text-align: center;
+      width: 350px;
+      animation: fadeIn 0.5s ease-in;
+    }
+    h2 { margin-bottom: 10px; }
+    input[type="file"] {
+      margin: 15px 0;
+    }
+    button {
+      background-color: #00b894;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 8px;
+      margin: 5px;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+    button:hover {
+      background-color: #55efc4;
+      transform: scale(1.05);
+    }
+    .message {
+      margin-top: 15px;
+      font-weight: bold;
+      color: #2d3436;
+    }
+    .download-btn {
+      background-color: #0984e3;
+      margin-top: 15px;
+    }
+    .download-btn:hover {
+      background-color: #74b9ff;
+    }
+    a {
+      display: inline-block;
+      margin-top: 20px;
+      color: #00b894;
+      text-decoration: none;
+    }
+    a:hover { text-decoration: underline; }
+    @keyframes fadeIn {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Welcome, {{ username }} 👋</h2>
+    
+    <!-- Upload Form -->
+    <form method="POST" enctype="multipart/form-data">
+      <input type="file" name="file" required><br>
+      <button type="submit" name="action" value="encrypt">🔒 Encrypt & Compress</button>
+      <button type="submit" name="action" value="decrypt">🔓 Decrypt & Decompress</button>
+    </form>
+
+    <!-- Success / Error Message -->
+    {% if message %}
+      <p class="message">{{ message }}</p>
+    {% endif %}
+
+    <!-- Download Button -->
+    {% if file_data %}
+      <form method="POST" action="{{ url_for('download') }}">
+        <input type="hidden" name="file_data" value="{{ file_data }}">
+        <input type="hidden" name="filename" value="{{ download_filename }}">
+        <button type="submit" class="download-btn">⬇ Download File</button>
+      </form>
+    {% endif %}
+
+    <a href="/logout">Logout</a>
+  </div>
+</body>
+</html>
